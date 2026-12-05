@@ -8,6 +8,8 @@ Chatty-lora is a standalone local tool first, but it is also ChattyCog-compatibl
 
 (Drop me in ChattyCog's `modules/` folder!)
 
+When hosted, ChattyCog can read Chatty-lora's standard status observation through the existing bridge. That observation is read-only: ChattyCog cannot edit sources or projects, control training, or replace Chatty-lora state. This portable release includes the executable and its `static/` dashboard only; datasets, models, trainer runtimes, outputs, bridge telemetry, and saved configuration are created locally beside the app.
+
 ## What Chatty-lora Is
 
 Chatty-lora is a local helper for making LoRA training less miserable.

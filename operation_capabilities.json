@@ -1,0 +1,31 @@
+{
+  "contract_version": "1.0",
+  "documentation_path": "HANDSHAKE.md",
+  "interface": {
+    "endpoint_path": "status",
+    "kind": "hosted_bridge"
+  },
+  "module_id": "chatty_lora",
+  "observation": {
+    "endpoint_path": "status",
+    "kind": "hosted_bridge",
+    "min_poll_interval_ms": 1500
+  },
+  "operations": [
+    {
+      "description": "Reports module-owned current state. This operation is read-only.",
+      "display_name": "Read module status",
+      "operation_id": "status",
+      "outputs": [
+        {
+          "description": "Module-owned observable state.",
+          "name": "state",
+          "value_type": "object"
+        }
+      ],
+      "supported_actions": [
+        "status"
+      ]
+    }
+  ]
+}

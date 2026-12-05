@@ -1,4 +1,5 @@
 target/
+/MECHANISM_AUDIT.md
 node_modules/
 .venv/
 venv/
@@ -91,6 +92,12 @@ release/
 release/*
 !release/windows/
 !release/windows/**
+/release/windows/bridge/
+/release/windows/config/
+/release/windows/inputs/
+/release/windows/models/
+/release/windows/outputs/
+/release/windows/runtime/
 *.log
 *.tmp
 *.cache

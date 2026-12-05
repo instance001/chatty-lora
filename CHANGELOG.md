@@ -4,6 +4,9 @@
 
 ### Added
 
+- Optional read-only `hosted_bridge` status declaration in `operation_capabilities.json`, so a compatible ChattyCog host can observe module-owned status without receiving authority over sources, projects, training, or module state.
+- Portable Windows package now includes the runtime-served `static/` dashboard beside the executable.
+
 - Builder concept-stack workflow with focused concept blocks instead of one flat concept summary.
 - Concept block roles for `Primary lesson`, `Supporting detail`, and `Avoid / don't reinforce`.
 - Inline concept-card editing, duplication, reorder controls, and stack export/import through a local transfer box.
@@ -19,6 +22,8 @@
 - Drift-aware helper-lane transfer drafts that remember the saved local baseline and now support `Rebase draft baseline` without discarding pasted transfer JSON.
 
 ### Changed
+
+- Release documentation now distinguishes the portable app files from separately managed models, datasets, trainer runtimes, outputs, bridge telemetry, and saved configuration.
 
 - Frontend concept-stack logic now lives in [`static/concept-stack.js`](static/concept-stack.js) instead of being buried inside the main `app.js` bundle.
 - Beginner-facing Builder docs now explain the stacked concept workflow, block roles, and stack reuse tools.

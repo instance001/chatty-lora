@@ -63,3 +63,17 @@ Current hosted bridge lanes / surfaces:
 Important boundary:
 - Chatty-lora still owns its real datasets, plans, and training outputs
 - ChattyCog only mediates approved copy-only handoffs and lightweight bridge summaries
+
+## Read-only status observation
+
+When hosted by ChattyCog, Chatty-lora also publishes a standard, read-only
+status observation through the same portable bridge status channel. The
+declaration lives in `operation_capabilities.json` and advertises exactly one
+operation: `status`.
+
+- The observation reports module-owned availability, current activity, source
+  count, dataset/project configuration, model family, and training state.
+- It does not expose a command endpoint and it does not authorize ChattyCog to
+  edit sources, alter projects, start or stop training, or replace module state.
+- Chatty-lora remains fully usable when opened directly; the observation is an
+  optional compatibility surface for a host that already supports the bridge.

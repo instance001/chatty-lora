@@ -5149,6 +5149,7 @@ function buildChattyCogBridgeStatus() {
     .map((message) => `${message.role}: ${truncateBridgeText(message.content, 120)}`);
   const pageLabel = state.page === "builder" ? "Builder" : "Materials";
   const sourceName = selectedSiteFixSourceName();
+  const observedAt = Date.now();
 
   let statusLine = `Chatty-lora is focused on the ${pageLabel} page.`;
   if (state.training.busy || isTrainingStatusActive(trainingStatus)) {
@@ -5253,7 +5254,46 @@ function buildChattyCogBridgeStatus() {
         apply_preview_ready: Boolean(state.siteFix.applyPreview),
       },
     },
-    updated_at_unix_ms: Date.now(),
+    // This is the same hosted bridge status message used by Chatty-Lora's
+    // standalone dashboard.  The optional observation envelope lets Cog read
+    // that module-owned state through the existing bridge without granting it
+    // any authority to alter sources, projects, training, or queue state.
+    observation: {
+      observation_version: "1.0",
+      module_id: "chatty_lora",
+      availability: state.training.busy || isTrainingStatusActive(trainingStatus) ? "busy" : "ready",
+      observed_at_unix_ms: observedAt,
+      operation_states: [{
+        operation_id: "status",
+        state: "reported",
+      }],
+      state: {
+        active_page: state.page,
+        activity: state.training.busy || isTrainingStatusActive(trainingStatus)
+          ? "training"
+          : state.search.loading
+            ? "searching"
+            : state.search.curating
+              ? "curating"
+              : "configuring",
+        enabled_source_count: enabledSources.length,
+        selected_dataset: selectedDataset
+          ? {
+              slug: selectedDataset.slug || null,
+              file_count: selectedDataset.total_files ?? null,
+            }
+          : null,
+        project_configured: Boolean(projectName),
+        base_model_family: baseModelOption?.family_id || null,
+        training: trainingStatus
+          ? {
+              state: trainingStatus.state || "idle",
+              active: Boolean(state.training.busy || isTrainingStatusActive(trainingStatus)),
+            }
+          : { state: "idle", active: false },
+      },
+    },
+    updated_at_unix_ms: observedAt,
   };
 }
 
