@@ -1,4 +1,22 @@
 # Chatty-lora
+
+## Chatty-lora at a glance
+
+**Chatty-lora is a workspace for preparing and training small add-ons that teach a compatible AI model a particular visual style, subject, or kind of motion.** These add-ons are called LoRAs. You can use Chatty-lora on its own or alongside Chatty-art inside ChattyCog.
+
+With Chatty-lora, you can:
+
+- **Find training material** by searching supported sources, previewing results, and choosing what to collect.
+- **Bring your examples together** into a named collection for your project, including material shared from Chatty-art.
+- **Plan what you want to teach** by choosing a compatible model, describing your concept, and saving your training settings.
+- **Train supported projects locally** using the available training workflow, with readiness checks and progress information along the way.
+- **Get help as you work** from an assistant running on your computer or from a cloud provider you choose to connect.
+- **Send finished LoRAs to Chatty-art** through ChattyCog, ready to use in compatible creative workflows.
+
+Together, these features help you take an idea from a collection of examples to a reusable creative add-on. Training currently supports a limited set of models and requires compatible hardware, models, and supporting components; cloud assistant services may have their own costs.
+
+**Your examples. Your style. Your creative signature.**
+
 Sister repo to Chatty-art - local media generation tool found at:
 https://github.com/instance001/chatty-art
 
